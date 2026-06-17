@@ -1,0 +1,306 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finasi | Advanced Forex Trading Access</title>
+    <style>
+        /* Base Variables and Reset */
+        :root {
+            --primary: #0a1128;
+            --secondary: #1c2541;
+            --accent: #d4af37; /* Gold */
+            --accent-hover: #b5952f;
+            --text-light: #f4f4f9;
+            --text-muted: #9ca3af;
+            --whatsapp: #25D366;
+            --call: #007bff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3 { color: #ffffff; font-weight: 700; margin-bottom: 1rem; }
+        h1 { font-size: 3.5rem; line-height: 1.1; }
+        h2 { font-size: 2.5rem; color: var(--accent); text-align: center; margin-bottom: 2rem;}
+        p { margin-bottom: 1rem; color: var(--text-muted); font-size: 1.1rem; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(10, 17, 40, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--accent); letter-spacing: 1px;}
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            background: linear-gradient(135deg, rgba(10,17,40,0.9) 0%, rgba(28,37,65,0.9) 100%), url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80') center/cover;
+            margin-top: 60px;
+        }
+        .hero-content { max-width: 800px; animation: fadeInUp 1s ease-out forwards; }
+        .hero span { color: var(--accent); }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: var(--accent);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn:hover { background-color: var(--accent-hover); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2); }
+
+        /* Sections General */
+        section { padding: 100px 5%; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        /* Grid Layouts */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+
+        /* Cards */
+        .card {
+            background: var(--secondary);
+            padding: 2.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            border-color: var(--accent);
+        }
+        .card h3 { color: var(--accent); }
+
+        /* Content Blocks */
+        .content-block { margin-bottom: 3rem; }
+        .content-block h3 { font-size: 1.5rem; margin-bottom: 1rem; border-left: 4px solid var(--accent); padding-left: 15px;}
+
+        /* Floating Action Buttons */
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+        }
+        .fab {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: pulse 2s infinite;
+        }
+        .fab:hover { transform: scale(1.1); animation: none; }
+        .fab-whatsapp { background-color: var(--whatsapp); }
+        .fab-call { background-color: var(--call); }
+        .fab svg { width: 30px; height: 30px; fill: white; }
+
+        /* Footer */
+        footer {
+            background-color: #050814;
+            padding: 50px 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .disclaimer { font-size: 0.8rem; color: #6b7280; max-width: 800px; margin: 20px auto; text-align: justify; }
+
+        /* Animations */
+        .hidden { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .show { opacity: 1; transform: translateY(0); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .grid-2 { grid-template-columns: 1fr; gap: 2rem; }
+            .nav-links { display: none; } /* Simple mobile view */
+            .hero { text-align: center; }
+            .content-block h3 { border-left: none; border-bottom: 2px solid var(--accent); padding-left: 0; padding-bottom: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">FINASI</div>
+        <div class="nav-links">
+            <a href="#about">Company Details</a>
+            <a href="#services">What We Do</a>
+            <a href="#forex">Forex Education</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Navigate Global Markets with <span>Finasi</span></h1>
+            <p>Access tier-1 liquidity, execute strategies with precision, and explore the vast potential of the foreign exchange market through our advanced infrastructure.</p>
+            <a href="#about" class="btn">Discover Finasi</a>
+        </div>
+    </header>
+
+    <!-- Company Details -->
+    <section id="about" class="container">
+        <h2 class="hidden">Company Details</h2>
+        <div class="grid-2 hidden">
+            <div>
+                <h3>Who is Finasi?</h3>
+                <p>Finasi is built for the modern market participant. We provide a bridge to global financial ecosystems, focusing heavily on providing seamless, uninterrupted access to the world's most liquid markets.</p>
+                <p>Our infrastructure is designed to cater to varying levels of market experience, providing robust analytical tools, charting software, and execution speed required in today's fast-paced electronic trading environments.</p>
+            </div>
+            <div class="card">
+                <h3>Our Mission</h3>
+                <p>To demystify market access by providing a secure, technologically advanced environment where participants can analyze, strategize, and execute their financial objectives with clarity.</p>
+                <br>
+                <h3>Our Vision</h3>
+                <p>To become a leading technological facilitator in the global trading community, known for stability, execution excellence, and uncompromising operational standards.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Do -->
+    <section id="services" style="background-color: var(--secondary);">
+        <div class="container">
+            <h2 class="hidden">What We Do</h2>
+            <p class="hidden" style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">At Finasi, we don't just provide a platform; we provide a comprehensive ecosystem designed for market analysis and execution.</p>
+            
+            <div class="grid-3 hidden">
+                <div class="card">
+                    <h3>Market Connectivity</h3>
+                    <p>We connect our users directly to global pricing feeds, allowing you to view and interact with real-time bid/ask spreads across multiple asset classes simultaneously.</p>
+                </div>
+                <div class="card">
+                    <h3>Analytical Tooling</h3>
+                    <p>Gain access to professional-grade charting packages, technical indicators, and drawing tools to map out price action and historical market trends.</p>
+                </div>
+                <div class="card">
+                    <h3>Execution Services</h3>
+                    <p>Our backend routing technology focuses on minimizing latency, ensuring that when you decide to enter or exit a market position, your instruction is processed rapidly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Huge Forex Content Section -->
+    <section id="forex" class="container">
+        <h2 class="hidden">Understanding the Forex Market</h2>
+        <p class="hidden" style="text-align: center; margin-bottom: 4rem;">Education is the cornerstone of risk management. Dive into the mechanics of the world's largest financial market.</p>
+
+        <div class="content-block hidden">
+            <h3>What is Forex?</h3>
+            <p>The Foreign Exchange market (Forex or FX) is a global, decentralized over-the-counter (OTC) market for the trading of currencies. This market determines foreign exchange rates for every currency. It includes all aspects of buying, selling, and exchanging currencies at current or determined prices. In terms of trading volume, it is by far the largest market in the world, dwarfing the global stock markets.</p>
+        </div>
+
+        <div class="grid-2 hidden" style="margin-bottom: 3rem;">
+            <div class="card">
+                <h3>Market Liquidity & Hours</h3>
+                <p>Unlike stock markets that close at the end of the business day, the Forex market is open 24 hours a day, 5 days a week. It opens in Sydney on Monday morning and closes in New York on Friday afternoon. This immense liquidity means prices can change rapidly, offering opportunities but also requiring strict risk management protocols.</p>
+            </div>
+            <div class="card">
+                <h3>Major, Minor & Exotic Pairs</h3>
+                <p>Currencies are always traded in pairs (e.g., EUR/USD). <strong>Majors</strong> contain the US Dollar and are the most heavily traded. <strong>Minors</strong> (or Crosses) consist of major currencies excluding the US Dollar (e.g., EUR/GBP). <strong>Exotics</strong> pair a major currency with the currency of a developing economy (e.g., USD/ZAR).</p>
+            </div>
+        </div>
+
+        <div class="content-block hidden">
+            <h3>Leverage and Margin</h3>
+            <p>Leverage is a facility provided by brokers that allows traders to gain a larger exposure to the market with a relatively small initial deposit (Margin). For example, 1:100 leverage means you can control a $100,000 position with just $1,000. <strong>Important:</strong> While leverage can magnify potential gains, it equally magnifies potential losses. If the market moves against your position, you can lose your capital rapidly.</p>
+        </div>
+
+        <div class="content-block hidden">
+            <h3>Pips and Spread</h3>
+            <p>A <strong>PIP</strong> (Percentage in Point) is the smallest price move that a given exchange rate makes based on market convention. For most pairs, it is the fourth decimal place. The <strong>Spread</strong> is the difference between the Bid (sell) price and the Ask (buy) price. This is essentially the cost of the transaction.</p>
+        </div>
+    </section>
+
+    <!-- Floating Action Buttons -->
+    <div class="fab-container">
+        <!-- Replace YOUR_WHATSAPP_NUMBER_HERE with number (e.g., 1234567890) -->
+        <a href="https://wa.me/YOUR_WHATSAPP_NUMBER_HERE" class="fab fab-whatsapp" target="_blank" aria-label="Chat on WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        </a>
+        
+        <!-- Replace YOUR_PHONE_NUMBER_HERE with number (e.g., +1234567890) -->
+        <a href="tel:YOUR_PHONE_NUMBER_HERE" class="fab fab-call" aria-label="Call Us">
+            <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo" style="margin-bottom: 20px;">FINASI</div>
+        <p>&copy; 2026 Finasi Affiliate Portal. All Rights Reserved.</p>
+        
+        <div class="disclaimer">
+            <strong>Affiliate Disclosure:</strong> This website is operated by an independent affiliate marketer, not by Finasi directly. We may earn a commission if you register or interact through the links provided on this site. <br><br>
+            <strong>Risk Disclaimer:</strong> Trading foreign exchange (Forex), contracts for difference (CFDs), and other financial instruments on margin carries a high level of risk and may not be suitable for all investors. The high degree of leverage can work against you as well as for you. Before deciding to trade, you should carefully consider your investment objectives, level of experience, and risk appetite. There is a possibility that you could sustain a loss of some or all of your initial investment; therefore, you should not invest money that you cannot afford to lose.
+        </div>
+    </footer>
+
+    <!-- Interactive Scroll Script -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
+
+```
