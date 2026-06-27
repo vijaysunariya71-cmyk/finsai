@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -85,6 +84,7 @@
             transition: all 0.3s ease;
             text-transform: uppercase;
             letter-spacing: 1px;
+            text-align: center;
         }
         .btn:hover { background-color: var(--accent-hover); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2); }
 
@@ -143,6 +143,105 @@
         .fab-call { background-color: var(--call); }
         .fab svg { width: 30px; height: 30px; fill: white; }
 
+        /* Popup Modal Styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 17, 40, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .popup-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .popup-content {
+            background: var(--secondary);
+            padding: 3rem 2.5rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            border: 2px solid var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            transform: scale(0.8);
+            transition: transform 0.4s ease;
+        }
+        .popup-overlay.active .popup-content {
+            transform: scale(1);
+        }
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.3s;
+            background: none;
+            border: none;
+            outline: none;
+        }
+        .popup-close:hover {
+            color: var(--accent);
+        }
+        .popup-tag {
+            background: rgba(214, 175, 55, 0.1);
+            color: var(--accent);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .popup-content h2 {
+            font-size: 2rem;
+            color: #ffffff;
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+        }
+        .popup-content p {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+        .popup-features {
+            text-align: left;
+            margin: 1.5rem 0;
+            padding-left: 10px;
+        }
+        .popup-features li {
+            list-style: none;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+        }
+        .popup-features li::before {
+            content: "✓";
+            color: var(--accent);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .popup-content .btn {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
         /* Footer */
         footer {
             background-color: #050814;
@@ -165,6 +264,8 @@
             .nav-links { display: none; } /* Simple mobile view */
             .hero { text-align: center; }
             .content-block h3 { border-left: none; border-bottom: 2px solid var(--accent); padding-left: 0; padding-bottom: 5px; }
+            .popup-content { padding: 2.5rem 1.5rem; }
+            .popup-content h2 { font-size: 1.75rem; }
         }
     </style>
 </head>
@@ -253,7 +354,7 @@
         </div>
 
         <div class="content-block hidden">
-            <h3>Leverage and Margin</h3>
+            <h3>Legal and Margin</h3>
             <p>Leverage is a facility provided by brokers that allows traders to gain a larger exposure to the market with a relatively small initial deposit (Margin). For example, 1:100 leverage means you can control a $100,000 position with just $1,000. <strong>Important:</strong> While leverage can magnify potential gains, it equally magnifies potential losses. If the market moves against your position, you can lose your capital rapidly.</p>
         </div>
 
@@ -265,15 +366,31 @@
 
     <!-- Floating Action Buttons -->
     <div class="fab-container">
-        <!-- Replace YOUR_WHATSAPP_NUMBER_HERE with number (e.g., 1234567890) -->
         <a href="https://wa.me/+971507359166" class="fab fab-whatsapp" target="_blank" aria-label="Chat on WhatsApp">
             <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
         </a>
         
-        <!-- Replace YOUR_PHONE_NUMBER_HERE with number (e.g., +1234567890) -->
         <a href="tel:+971507359166" class="fab fab-call" aria-label="Call Us">
             <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
         </a>
+    </div>
+
+    <!-- Signup Popup Modal -->
+    <div class="popup-overlay" id="signupPopup">
+        <div class="popup-content">
+            <button class="popup-close" id="closePopup" aria-label="Close popup">&times;</button>
+            <div class="popup-tag">Limited Time Access</div>
+            <h2>Trade With An Institutional Edge</h2>
+            <p>Join thousands of global traders leveraging Finasi's lightning-fast infrastructure and premium market conditions.</p>
+            
+            <ul class="popup-features">
+                <li>Tier-1 Deep Liquidity Feeds</li>
+                <li>Ultra-Low Spreads & Zero Hidden Fees</li>
+                <li>Advanced Charting & Rapid Execution</li>
+            </ul>
+
+            <a href="https://fx.finsaitrade.com/auth/register?partner_code=9448633" class="btn">Create Your Free Account</a>
+        </div>
     </div>
 
     <!-- Footer -->
@@ -287,8 +404,9 @@
         </div>
     </footer>
 
-    <!-- Interactive Scroll Script -->
+    <!-- Interactive Scroll Script & Popup Controller -->
     <script>
+        // Existing Scroll Observer
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
@@ -299,8 +417,28 @@
 
         const hiddenElements = document.querySelectorAll('.hidden');
         hiddenElements.forEach((el) => observer.observe(el));
+
+        // New Popup Logic
+        const popup = document.getElementById('signupPopup');
+        const closeBtn = document.getElementById('closePopup');
+
+        // Automatically show the popup after 4 seconds
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                popup.classList.add('active');
+            }, 4000); 
+        });
+
+        // Close functions
+        closeBtn.addEventListener('click', () => {
+            popup.classList.remove('active');
+        });
+
+        popup.addEventListener('click', (e) => {
+            if (e.target === popup) {
+                popup.classList.remove('active');
+            }
+        });
     </script>
 </body>
 </html>
-
-```
